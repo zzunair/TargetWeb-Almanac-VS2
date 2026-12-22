@@ -566,6 +566,21 @@ function vss_customize_register( $wp_customize ) {
 	$wp_customize->add_section( 'vss_targetcrm', array( 'title' => 'TargetCRM Widget', 'panel' => 'vss_integrations', 'priority' => 20 ) );
 
 	$wp_customize->add_setting(
+		'vss_targetcrm_environment',
+		array( 'default' => 'production', 'sanitize_callback' => 'vss_sanitize_targetcrm_environment', 'transport' => 'refresh' )
+	);
+	$wp_customize->add_control(
+		'vss_targetcrm_environment',
+		array(
+			'label'       => 'TargetCRM Environment',
+			'description' => 'Chooses which widget script is loaded.',
+			'section'     => 'vss_targetcrm',
+			'type'        => 'select',
+			'choices'     => vss_targetcrm_environment_choices(),
+		)
+	);
+
+	$wp_customize->add_setting(
 		'vss_targetcrm_client_id',
 		array( 'default' => '', 'sanitize_callback' => 'sanitize_text_field', 'transport' => 'refresh' )
 	);

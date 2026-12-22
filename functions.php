@@ -25,6 +25,7 @@ require_once get_template_directory() . '/inc/section-defs.php';
 require_once get_template_directory() . '/inc/template-functions.php';
 require_once get_template_directory() . '/inc/customizer.php';
 require_once get_template_directory() . '/inc/woocommerce.php';
+require_once get_template_directory() . '/inc/service-products.php';
 require_once get_template_directory() . '/inc/seo.php';
 require_once get_template_directory() . '/inc/maintenance.php';
 
@@ -289,13 +290,46 @@ function vss_output_ga4() {
 }
 add_action( 'wp_head', 'vss_output_ga4' );
 
+function vss_targetcrm_environments() {
+	return array(
+		'qa'         => array(
+			'label' => 'QA',
+			'url'   => 'https://targetcrmqa.z19.web.core.windows.net/widget.js',
+		),
+		'staging'    => array(
+			'label' => 'Staging',
+			'url'   => 'https://targetcrmstaging.z19.web.core.windows.net/widget.js',
+		),
+		'production' => array(
+			'label' => 'Production',
+			'url'   => 'https://app.constellationdealer.com/widget.js',
+		),
+	);
+}
+
+function vss_targetcrm_environment_choices() {
+	$choices = array();
+	foreach ( vss_targetcrm_environments() as $key => $env ) {
+		$choices[ $key ] = $env['label'];
+	}
+	return $choices;
+}
+
+function vss_sanitize_targetcrm_environment( $value ) {
+	$value = sanitize_key( $value );
+	$envs  = vss_targetcrm_environments();
+	return isset( $envs[ $value ] ) ? $value : 'production';
+}
+
 function vss_output_targetcrm_widget() {
 	$client_id = get_theme_mod( 'vss_targetcrm_client_id', '' );
 	if ( ! $client_id ) {
 		return;
 	}
+	$envs = vss_targetcrm_environments();
+	$env  = vss_sanitize_targetcrm_environment( get_theme_mod( 'vss_targetcrm_environment', 'production' ) );
 	?>
-	<script src="https://app.constellationdealer.com/widget.js" id="target-crm-widget" data-client-id="<?php echo esc_attr( $client_id ); ?>" defer></script>
+	<script src="<?php echo esc_url( $envs[ $env ]['url'] ); ?>" id="target-crm-widget" data-client-id="<?php echo esc_attr( $client_id ); ?>" defer></script>
 	<?php
 }
 add_action( 'wp_footer', 'vss_output_targetcrm_widget' );

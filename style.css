@@ -2,7 +2,7 @@
 Theme Name: TargetWeb - Almanac
 Author: TargetWeb
 Description: Parent theme for Almanac dealer sites. VS2-Child can replace the header, footer, and homepage sections. Every page is built from reorderable sections managed in the Customizer. WooCommerce powers the catalog, with optional cart and checkout.
-Version: 1.0.0
+Version: 1.0.2
 Requires at least: 6.0
 Requires PHP: 7.4
 Text Domain: targetweb-almanac
@@ -2568,4 +2568,41 @@ body.tw-request-open { overflow: hidden; }
 
 @media ( max-width: 782px ) {
 	body.admin-bar .tw-header-controls { top: 46px; height: calc( 100dvh - 46px ); border-top-left-radius: 0; }
+}
+
+/* ---------- Service products from the catalog: card button, and the modal with the full description and the lead form ---------- */
+.tw-svc-card { display: flex; flex-direction: column; }
+.tw-svc-card__price { margin-top: 10px; font-size: 0.875rem; font-weight: 700; color: var( --tw-accent-dark ); }
+.tw-svc-card__actions { margin-top: auto; padding-top: 18px; }
+.tw-svc-card__actions .tw-btn { display: block; width: 100%; box-sizing: border-box; text-align: center; text-decoration: none; }
+body.tw-svc-open { overflow: hidden; }
+.tw-svc-modal { position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 24px; }
+.tw-svc-modal[hidden] { display: none; }
+.tw-svc-modal__backdrop { position: absolute; inset: 0; background: rgba( 23, 19, 16, 0.72 ); }
+.tw-svc-modal__dialog { position: relative; z-index: 1; width: min( 900px, 100% ); max-height: calc( 100vh - 48px ); overflow-y: auto; background: #fff; border-radius: 20px; box-shadow: 0 24px 70px rgba( 0, 0, 0, 0.28 ); }
+.tw-svc-modal__close { position: absolute; top: 14px; right: 16px; z-index: 2; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; border: 1px solid var( --tw-border ); border-radius: 50%; background: #fff; color: var( --tw-text ); font-size: 24px; line-height: 1; cursor: pointer; }
+.tw-svc-modal__grid { display: grid; grid-template-columns: minmax( 0, 0.9fr ) minmax( 0, 1.1fr ); }
+.tw-svc-modal__details { padding: 48px 38px; background: var( --tw-bg-soft ); border-radius: 20px 0 0 20px; }
+.tw-svc-modal__details h2 { margin: 0; font-size: 1.5rem; line-height: 1.25; }
+.tw-svc-modal__price { margin: 10px 0 0; font-weight: 700; color: var( --tw-accent-dark ); }
+.tw-svc-modal__price[hidden], .tw-svc-modal__copy[hidden] { display: none; }
+.tw-svc-modal__copy { margin-top: 18px; font-size: 0.875rem; line-height: 1.7; color: var( --tw-text-muted ); }
+.tw-svc-modal__copy > :first-child { margin-top: 0; }
+.tw-svc-modal__copy > :last-child { margin-bottom: 0; }
+.tw-svc-modal__form { padding: 48px 38px 38px; }
+.tw-svc-modal__form #tw-crm-popup { position: relative; padding: 0; }
+.tw-svc-modal__form .tw-crm-popup__close,
+.tw-svc-modal__form .tw-crm-form__title { display: none; }
+.tw-svc-modal__form .tw-crm-form__field label { font-size: 0.75rem; font-weight: 700; color: var( --tw-text-muted ); }
+.tw-svc-modal__form .tw-crm-form__field input,
+.tw-svc-modal__form .tw-crm-form__field textarea,
+.tw-svc-modal__form .tw-crm-form__field select { width: 100%; box-sizing: border-box; border: 1px solid var( --tw-border-input ); border-radius: 12px; padding: 12px 14px; background: #fff; color: var( --tw-text ); }
+.tw-svc-modal__form .tw-crm-form__submit { border: 0; border-radius: 999px; background: var( --tw-accent ); color: #fff; text-transform: none; letter-spacing: 0; padding: 12px 22px; cursor: pointer; }
+.tw-svc-modal__form .tw-crm-form__submit:hover:not( :disabled ) { background: var( --tw-accent-dark ); }
+@media ( max-width: 760px ) {
+	.tw-svc-modal { padding: 10px; }
+	.tw-svc-modal__dialog { max-height: calc( 100vh - 20px ); border-radius: 14px; }
+	.tw-svc-modal__grid { grid-template-columns: 1fr; }
+	.tw-svc-modal__details { padding: 38px 22px 24px; border-radius: 14px 14px 0 0; }
+	.tw-svc-modal__form { padding: 24px 22px 28px; }
 }

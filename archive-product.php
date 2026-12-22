@@ -35,12 +35,20 @@ if ( is_search() ) {
 	$args['include'] = $matched_ids ? $matched_ids : array( 0 );
 }
 
-if ( ! empty( $_GET['product_cat'] ) ) {
+if ( ! empty( $_GET['filter_cat'] ) ) {
+	$args['category'] = array_map( 'sanitize_title', (array) wp_unslash( $_GET['filter_cat'] ) );
+} elseif ( ! empty( $_GET['product_cat'] ) ) {
 	$args['category'] = array_map( 'sanitize_title', (array) wp_unslash( $_GET['product_cat'] ) );
 }
 
 if ( ! empty( $_GET['product_brand'] ) ) {
 	$args['product_brand'] = array_map( 'sanitize_title', (array) wp_unslash( $_GET['product_brand'] ) );
+}
+
+$min_p = isset( $_GET['min_price'] ) && '' !== $_GET['min_price'] ? max( 0.0, (float) wp_unslash( $_GET['min_price'] ) ) : null;
+$max_p = isset( $_GET['max_price'] ) && '' !== $_GET['max_price'] ? max( 0.0, (float) wp_unslash( $_GET['max_price'] ) ) : null;
+if ( null !== $min_p || null !== $max_p ) {
+	$args['vss_price_range'] = array( 'min' => $min_p, 'max' => $max_p );
 }
 
 $stock_filters = ! empty( $_GET['stock'] ) ? array_map( 'sanitize_text_field', (array) wp_unslash( $_GET['stock'] ) ) : array();

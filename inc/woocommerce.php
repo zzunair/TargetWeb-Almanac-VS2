@@ -294,3 +294,110 @@ function vss_get_recently_viewed_products( $exclude_id, $limit = 4 ) {
 	}
 	return array_slice( $ordered, 0, $limit );
 }
+
+/**
+ * Product categories excluded from the sidebar "Product Lines" filter list.
+ * Extend via the 'vss_excluded_product_lines' filter in a child theme.
+ *
+ * @return string[]
+ */
+function vss_excluded_product_lines() {
+	$excluded = array(
+		'featured',
+		'equipment',
+		'parts',
+		'service',
+		'uncategorized',
+	);
+	return array_values( array_unique( array_map( 'strtolower', (array) apply_filters( 'vss_excluded_product_lines', $excluded ) ) ) );
+}
+
+/**
+ * Lowest and highest published product price in the current shop/category view.
+ *
+ * @return array{min:int,max:int}
+ */
+function vss_price_bounds() {
+	static $bounds = null;
+	if ( null !== $bounds ) {
+		return $bounds;
+	}
+	global $wpdb;
+	$bounds = array( 'min' => 0, 'max' => 0 );
+	$args   = array(
+		'post_type'              => 'product',
+		'post_status'            => 'publish',
+		'fields'                 => 'ids',
+		'posts_per_page'         => -1,
+		'no_found_rows'          => true,
+		'update_post_meta_cache' => false,
+		'update_post_term_cache' => false,
+	);
+	if ( function_exists( 'is_product_taxonomy' ) && is_product_taxonomy() ) {
+		$term = get_queried_object();
+		if ( $term instanceof WP_Term && taxonomy_exists( $term->taxonomy ) ) {
+			$args['tax_query'] = array(
+				array(
+					'taxonomy' => $term->taxonomy,
+					'field'    => 'term_id',
+					'terms'    => array( $term->term_id ),
+				),
+			);
+		}
+	}
+	$ids = array_map( 'intval', ( new WP_Query( $args ) )->posts );
+	if ( ! $ids ) {
+		return $bounds;
+	}
+	$min = null;
+	$max = null;
+	foreach ( array_chunk( $ids, 2000 ) as $chunk ) {
+		$in  = implode( ',', $chunk );
+		$row = $wpdb->get_row(
+			"SELECT MIN(CAST(meta_value AS DECIMAL(18,2))) AS min_p,
+			        MAX(CAST(meta_value AS DECIMAL(18,2))) AS max_p
+			 FROM {$wpdb->postmeta}
+			 WHERE meta_key = '_price' AND meta_value <> '' AND post_id IN ($in)"
+		);
+		if ( ! $row || null === $row->min_p || null === $row->max_p ) {
+			continue;
+		}
+		$cmin = (float) $row->min_p;
+		$cmax = (float) $row->max_p;
+		if ( null === $min || $cmin < $min ) {
+			$min = $cmin;
+		}
+		if ( null === $max || $cmax > $max ) {
+			$max = $cmax;
+		}
+	}
+	if ( null !== $min && null !== $max ) {
+		$bounds['min'] = max( 0, (int) floor( $min ) );
+		$bounds['max'] = max( 0, (int) ceil( $max ) );
+	}
+	return $bounds;
+}
+
+function vss_products_price_range_query( $wp_query_args, $query_vars ) {
+	unset( $wp_query_args['vss_price_range'] );
+	if ( empty( $query_vars['vss_price_range'] ) || ! is_array( $query_vars['vss_price_range'] ) ) {
+		return $wp_query_args;
+	}
+	$min = isset( $query_vars['vss_price_range']['min'] ) ? $query_vars['vss_price_range']['min'] : null;
+	$max = isset( $query_vars['vss_price_range']['max'] ) ? $query_vars['vss_price_range']['max'] : null;
+	if ( null === $min && null === $max ) {
+		return $wp_query_args;
+	}
+	if ( ! isset( $wp_query_args['meta_query'] ) || ! is_array( $wp_query_args['meta_query'] ) ) {
+		$wp_query_args['meta_query'] = array();
+	}
+	if ( null !== $min && null !== $max ) {
+		$wp_query_args['meta_query'][] = array( 'key' => '_price', 'value' => array( $min, $max ), 'compare' => 'BETWEEN', 'type' => 'NUMERIC' );
+	} elseif ( null !== $min ) {
+		$wp_query_args['meta_query'][] = array( 'key' => '_price', 'value' => $min, 'compare' => '>=', 'type' => 'NUMERIC' );
+	} else {
+		$wp_query_args['meta_query'][] = array( 'key' => '_price', 'value' => $max, 'compare' => '<=', 'type' => 'NUMERIC' );
+	}
+	return $wp_query_args;
+}
+add_filter( 'woocommerce_product_data_store_cpt_get_products_query', 'vss_products_price_range_query', 10, 2 );
