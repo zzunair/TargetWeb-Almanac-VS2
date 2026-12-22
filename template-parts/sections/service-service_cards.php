@@ -1,5 +1,12 @@
 <?php
 /** Service / cards -- add/remove/reorder blocks. */
+
+// Catalog products tagged Service or Services replace the sample cards.
+if ( function_exists( 'vss_service_catalog_items' ) && vss_service_catalog_items() ) {
+	get_template_part( 'template-parts/service-products' );
+	return;
+}
+
 $cards = vss_repeater( 'service', 'service_cards', 'cards' );
 if ( empty( $cards ) ) {
 	return;

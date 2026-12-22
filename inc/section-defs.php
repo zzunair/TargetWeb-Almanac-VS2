@@ -259,7 +259,7 @@ function vss_section_defs() {
 						'show_category'      => array( 'type' => 'checkbox', 'label' => 'Show category filter', 'default' => true ),
 						'show_brand'         => array( 'type' => 'checkbox', 'label' => 'Show brand filter', 'default' => true ),
 						'show_availability'  => array( 'type' => 'checkbox', 'label' => 'Show availability filter', 'default' => true ),
-						'category_label'     => array( 'type' => 'text', 'label' => 'Category group label', 'default' => 'Category' ),
+						'category_label'     => array( 'type' => 'text', 'label' => 'Product Lines group label', 'default' => 'Product Lines' ),
 						'brand_label'        => array( 'type' => 'text', 'label' => 'Brand group label', 'default' => 'Brand' ),
 						'availability_label' => array( 'type' => 'text', 'label' => 'Availability group label', 'default' => 'Availability' ),
 						'instock_label'      => array( 'type' => 'text', 'label' => 'In-stock option label', 'default' => 'In Stock' ),
