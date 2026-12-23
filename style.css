@@ -2,7 +2,7 @@
 Theme Name: TargetWeb - Almanac
 Author: TargetWeb
 Description: Parent theme for Almanac dealer sites. VS2-Child can replace the header, footer, and homepage sections. Every page is built from reorderable sections managed in the Customizer. WooCommerce powers the catalog, with optional cart and checkout.
-Version: 1.0.2
+Version: 1.0.3
 Requires at least: 6.0
 Requires PHP: 7.4
 Text Domain: targetweb-almanac
@@ -2606,3 +2606,10 @@ body.tw-svc-open { overflow: hidden; }
 	.tw-svc-modal__details { padding: 38px 22px 24px; border-radius: 14px 14px 0 0; }
 	.tw-svc-modal__form { padding: 24px 22px 28px; }
 }
+
+/* ---------- Product card details: Model, Part Number, Brand, Category ---------- */
+.tw-card-details { display: flex; flex-direction: column; gap: 3px; min-width: 0; font-size: 0.78rem; line-height: 1.45; }
+.tw-card-details__row { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tw-card-details__label { color: var( --tw-text-muted ); }
+.tw-card-details__value { color: var( --tw-text ); font-weight: 600; }
+.is-list .tw-card-details__row, [data-frg-view="list"] .tw-card-details__row, [data-tw-view="list"] .tw-card-details__row { white-space: normal; }
