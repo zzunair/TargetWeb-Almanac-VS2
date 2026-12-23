@@ -43,12 +43,20 @@ if ( ! function_exists( 'tw_find_installed_plugin_file' ) ) {
 		if ( ! function_exists( 'get_plugins' ) ) {
 			require_once ABSPATH . 'wp-admin/includes/plugin.php';
 		}
+		// More than one copy can be installed, so prefer the active one.
+		$found = '';
 		foreach ( array_keys( get_plugins() ) as $plugin_file ) {
-			if ( basename( $plugin_file ) === $main_filename ) {
+			if ( basename( $plugin_file ) !== $main_filename ) {
+				continue;
+			}
+			if ( is_plugin_active( $plugin_file ) ) {
 				return $plugin_file;
 			}
+			if ( '' === $found ) {
+				$found = $plugin_file;
+			}
 		}
-		return '';
+		return $found;
 	}
 }
 
