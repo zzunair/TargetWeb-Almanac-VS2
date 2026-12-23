@@ -11,6 +11,7 @@ $badge = vss_stock_badge( $product );
 $brand_terms = wc_get_product_terms( $product->get_id(), 'product_brand', array( 'fields' => 'names' ) );
 $brand = $brand_terms ? $brand_terms[0] : '';
 $cat_terms = vss_product_categories( $product->get_id() );
+$details = tw_card_details_enabled() ? tw_card_details( $product ) : array();
 $image_id = $product->get_image_id();
 $image_label = 'Product Image Coming Soon';
 $compare_on = get_theme_mod( 'vss_compare_enabled', true );
@@ -24,8 +25,9 @@ $selling    = function_exists( 'vss_ecommerce_enabled' ) && vss_ecommerce_enable
 			<div class="tw-product-card-img tw-placeholder"><?php echo esc_html( $image_label ); ?></div>
 		<?php endif; ?>
 		<div class="tw-product-card-body">
-			<span class="tw-product-card-brand"><?php echo esc_html( $brand ); ?></span>
+			<?php if ( ! $details ) : ?><span class="tw-product-card-brand"><?php echo esc_html( $brand ); ?></span><?php endif; ?>
 			<span class="tw-product-card-name"><?php echo esc_html( $product->get_name() ); ?></span>
+			<?php echo tw_card_details_html( $details ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			<span class="tw-product-card-price"><?php echo wp_kses_post( wc_price( $product->get_price() ) ); ?></span>
 			<span class="tw-badge <?php echo esc_attr( $badge['class'] ); ?>"><?php echo esc_html( $badge['text'] ); ?></span>
 		</div>
