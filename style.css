@@ -63,12 +63,15 @@ h1, h2, h3, h4, h5, h6 { text-transform: uppercase; }
 	padding: 0 32px;
 }
 
+/* Keeps the header's side gutters when a container also has a class that sets its own padding. */
+.tw-container.tw-container { padding-left: 32px; padding-right: 32px; }
+
 .tw-btn {
 	display: inline-block;
 	font-weight: 600;
 	font-size:0.8125rem;
 	padding: 14px 26px;
-	border-radius: 999px;
+	border-radius: 30px;
 	white-space: nowrap;
 	border: none;
 	cursor: pointer;
@@ -176,7 +179,7 @@ h1, h2, h3, h4, h5, h6 { text-transform: uppercase; }
 
 .tw-grid--cat { grid-template-columns: repeat( auto-fit, minmax( 180px, 1fr ) ); }
 .tw-grid--card { grid-template-columns: repeat( auto-fit, minmax( 240px, 1fr ) ); gap: 20px; }
-.tw-grid--product { grid-template-columns: repeat( auto-fit, minmax( 230px, 1fr ) ); }
+.tw-grid--product { grid-template-columns: repeat( auto-fill, minmax( 230px, 1fr ) ); }
 .tw-grid--3 { grid-template-columns: repeat( auto-fit, minmax( 200px, 1fr ) ); }
 
 .tw-section { padding: 64px 0; }
@@ -1855,6 +1858,9 @@ body.tw-search-open { overflow: hidden; }
 	display: flex;
 	flex-direction: column;
 	gap: 12px;
+	position: sticky;
+	top: 24px;
+	align-self: flex-start;
 }
 
 .tw-gallery-main {
@@ -1964,23 +1970,14 @@ body.tw-search-open { overflow: hidden; }
 }
 
 .tw-request-open {
-	align-self: flex-start;
-	margin-top: -6px;
-	padding: 0;
-	border: none;
-	background: none;
-	font-family: inherit;
-	font-size: 0.8125rem;
-	font-weight: 700;
-	letter-spacing: 0.06em;
-	text-transform: uppercase;
-	color: var( --tw-text );
-	text-decoration: underline;
-	text-underline-offset: 4px;
-	cursor: pointer;
+	display: block;
+	width: 100%;
+	margin-top: 12px;
+	text-align: center;
+	transition: background 0.15s ease;
 }
 
-.tw-request-open:hover { color: var( --tw-accent ); }
+.tw-request-open:hover { background: var( --tw-accent-dark ); }
 
 .tw-request-overlay {
 	position: fixed;
@@ -1999,7 +1996,7 @@ body.tw-search-open { overflow: hidden; }
 }
 
 .tw-request-overlay[hidden] { display: none; }
-body.tw-request-open { overflow: hidden; }
+body.tw-request-modal-open { overflow: hidden; }
 
 .tw-request-dialog {
 	width: min( 480px, 100% );
@@ -2323,6 +2320,8 @@ body.tw-request-open { overflow: hidden; }
 	.tw-topbar-right { display: none; }
 	.tw-topbar-left { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
+	.tw-container.tw-container { padding-left: 20px; padding-right: 20px; }
+
 	.tw-header-row {
 		padding: 12px 20px;
 		gap: 8px;
@@ -2522,12 +2521,12 @@ body.tw-request-open { overflow: hidden; }
 	.tw-filters-body .tw-filters-title { display: none; }
 
 	.tw-gallery, .tw-product-info { min-width: 0; max-width: 100%; flex-basis: 100%; }
+	.tw-gallery { position: static; }
 
 	.tw-details-desc, .tw-details-specs { min-width: 0; }
 }
 
 @media ( max-width: 640px ) {
-	.tw-container { padding: 0 20px; }
 
 	.tw-search-overlay { align-items: flex-start; padding: 72px 16px 24px; }
 
@@ -2613,3 +2612,15 @@ body.tw-svc-open { overflow: hidden; }
 .tw-card-details__label { color: var( --tw-text-muted ); }
 .tw-card-details__value { color: var( --tw-text ); font-weight: 600; }
 .is-list .tw-card-details__row, [data-frg-view="list"] .tw-card-details__row, [data-tw-view="list"] .tw-card-details__row { white-space: normal; }
+
+/* ---------- Product specifications, full-width request button & description accordion ---------- */
+.tw-product-specs { margin: 20px 0; }
+.tw-product-specs-heading { font-size: 1rem; font-weight: 700; margin: 0 0 10px; color: var( --tw-text ); }
+.tw-product-specs-list { border-top: 1px solid var( --tw-border ); }
+.tw-product-desc-accordion { margin-top: 20px; border: 1px solid var( --tw-border ); border-radius: 30px; background: var( --tw-surface, #fff ); overflow: hidden; }
+.tw-product-desc-summary { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; font-size: 0.95rem; font-weight: 700; color: var( --tw-text ); cursor: pointer; list-style: none; }
+.tw-product-desc-summary::-webkit-details-marker { display: none; }
+.tw-product-desc-icon { transition: transform .2s ease; }
+.tw-product-desc-accordion[open] .tw-product-desc-icon { transform: rotate( 180deg ); }
+.tw-product-desc-body { padding: 0 18px 18px; font-size: 0.88rem; line-height: 1.65; color: var( --tw-text-muted ); }
+.tw-product-desc-body p:last-child { margin-bottom: 0; }

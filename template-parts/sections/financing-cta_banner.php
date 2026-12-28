@@ -1,7 +1,7 @@
 <?php
 /** Financing / CTA banner. */
 ?>
-<div class="tw-container" style="padding:28px 32px 56px;">
+<div class="tw-container" style="padding-top:28px;padding-bottom:56px;">
 	<div class="tw-cta-banner" style="background:var(--tw-bg-soft);">
 		<div>
 			<div class="tw-cta-banner-title"><?php echo esc_html( vss_field( 'financing', 'cta_banner', 'heading' ) ); ?></div>

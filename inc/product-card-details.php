@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * True on the pages where cards show the details block.
  */
 function tw_card_details_enabled() {
-	return function_exists( 'is_shop' ) && ( is_shop() || is_product_taxonomy() || is_search() );
+	return function_exists( 'is_shop' ) && ( is_shop() || is_product_taxonomy() || is_search() || ( function_exists( 'is_product' ) && is_product() ) );
 }
 
 /**

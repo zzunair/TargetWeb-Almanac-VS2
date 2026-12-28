@@ -5,7 +5,7 @@ if ( empty( $cards ) ) {
 	return;
 }
 ?>
-<div class="tw-container" style="max-width:820px;">
+<div class="tw-container">
 	<div class="tw-grid tw-grid--3" style="margin-bottom:40px;">
 		<?php foreach ( $cards as $card ) : ?>
 			<div class="tw-card" style="padding:22px;">

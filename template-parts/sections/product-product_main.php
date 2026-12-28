@@ -73,41 +73,83 @@ $thumb_ids = array_values( array_unique( array_filter( array_merge( array( $main
 		<?php endif; ?>
 
 		<?php
+		$specs = array();
+		if ( $product->get_sku() ) {
+			$specs['Part Number'] = $product->get_sku();
+		}
+		if ( $brand_terms ) {
+			$specs['Brand'] = implode( ', ', $brand_terms );
+		}
+		if ( $cat_terms ) {
+			$specs['Category'] = implode( ', ', $cat_terms );
+		}
+		foreach ( $product->get_attributes() as $attribute ) {
+			if ( $attribute instanceof WC_Product_Attribute ) {
+				$attr_val = trim( (string) $product->get_attribute( $attribute->get_name() ) );
+				if ( '' !== $attr_val ) {
+					$specs[ wc_attribute_label( $attribute->get_name() ) ] = $attr_val;
+				}
+			}
+		}
+		$weight = $product->get_weight();
+		if ( $weight ) {
+			$specs['Weight'] = $weight . ' ' . get_option( 'woocommerce_weight_unit' );
+		}
+		if ( $specs ) :
+			?>
+			<div class="tw-product-specs">
+				<h2 class="tw-product-specs-heading"><?php echo esc_html( vss_field( 'product', 'details', 'specs_heading' ) ); ?></h2>
+				<div class="tw-product-specs-list">
+					<?php foreach ( $specs as $label => $value ) : ?>
+						<div class="tw-spec-row"><span><?php echo esc_html( $label ); ?></span><span><?php echo esc_html( $value ); ?></span></div>
+					<?php endforeach; ?>
+				</div>
+			</div>
+		<?php endif; ?>
+
+		<?php
 		$selling = function_exists( 'vss_ecommerce_enabled' ) && vss_ecommerce_enabled();
 		if ( $selling && function_exists( 'woocommerce_template_single_add_to_cart' ) ) :
 			?>
 			<div class="tw-product-purchase">
 				<?php woocommerce_template_single_add_to_cart(); ?>
 			</div>
-			<button type="button" class="tw-request-open" aria-expanded="false" aria-controls="tw-request-modal">Request information</button>
 		<?php endif; ?>
 
-		<?php if ( $selling ) : ?>
+		<button type="button" class="tw-btn tw-btn-primary tw-request-open" aria-expanded="false" aria-controls="tw-request-modal">Request Information</button>
+
 		<div class="tw-request-overlay" id="tw-request-modal" hidden>
 			<div class="tw-request-dialog" role="dialog" aria-modal="true" aria-labelledby="tw-request-title">
-		<?php endif; ?>
-		<div class="tw-reserve-box">
-			<?php if ( $selling ) : ?>
-				<button type="button" class="tw-request-close" aria-label="Close">
-					<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-				</button>
-			<?php endif; ?>
-			<?php if ( $product->is_in_stock() ) : ?>
-				<div class="tw-reserve-form">
-					<div class="tw-reserve-heading"<?php echo $selling ? ' id="tw-request-title"' : ''; ?>><?php echo esc_html( vss_field( 'product', 'product_main', 'reserve_heading' ) ); ?></div>
-					<p class="tw-reserve-intro"><?php echo esc_html( vss_field( 'product', 'product_main', 'reserve_intro' ) ); ?></p>
-					<div id="tw-crm-popup" class="tw-reserve-lead-form" data-tw-crm-inline data-product-id="<?php echo esc_attr( $product->get_id() ); ?>">
-						<div id="leads-form-div"></div>
-					</div>
+				<div class="tw-reserve-box">
+					<button type="button" class="tw-request-close" aria-label="Close">
+						<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+					</button>
+					<?php if ( $product->is_in_stock() ) : ?>
+						<div class="tw-reserve-form">
+							<div class="tw-reserve-heading" id="tw-request-title"><?php echo esc_html( vss_field( 'product', 'product_main', 'reserve_heading' ) ); ?></div>
+							<p class="tw-reserve-intro"><?php echo esc_html( vss_field( 'product', 'product_main', 'reserve_intro' ) ); ?></p>
+							<div id="tw-crm-popup" class="tw-reserve-lead-form" data-tw-crm-inline data-product-id="<?php echo esc_attr( $product->get_id() ); ?>">
+								<div id="leads-form-div"></div>
+							</div>
+						</div>
+					<?php else : ?>
+						<div class="tw-reserve-heading" id="tw-request-title"><?php echo esc_html( vss_field( 'product', 'product_main', 'outofstock_heading' ) ); ?></div>
+						<p class="tw-reserve-intro"><?php echo esc_html( vss_field( 'product', 'product_main', 'outofstock_text' ) ); ?></p>
+					<?php endif; ?>
 				</div>
-			<?php else : ?>
-				<div class="tw-reserve-heading"<?php echo $selling ? ' id="tw-request-title"' : ''; ?>><?php echo esc_html( vss_field( 'product', 'product_main', 'outofstock_heading' ) ); ?></div>
-				<p class="tw-reserve-intro"><?php echo esc_html( vss_field( 'product', 'product_main', 'outofstock_text' ) ); ?></p>
-			<?php endif; ?>
-		</div>
-		<?php if ( $selling ) : ?>
 			</div>
 		</div>
+
+		<?php if ( $product->get_description() ) : ?>
+			<details class="tw-product-desc-accordion">
+				<summary class="tw-product-desc-summary">
+					<span><?php echo esc_html( vss_field( 'product', 'details', 'description_heading' ) ); ?></span>
+					<span class="tw-product-desc-icon" aria-hidden="true">&#9662;</span>
+				</summary>
+				<div class="tw-product-desc-body">
+					<?php echo wp_kses_post( wpautop( $product->get_description() ) ); ?>
+				</div>
+			</details>
 		<?php endif; ?>
 	</div>
 </section>

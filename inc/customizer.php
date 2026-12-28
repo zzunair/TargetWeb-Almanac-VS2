@@ -359,7 +359,7 @@ function vss_customize_register( $wp_customize ) {
 
 	$announcement_fields = array(
 		'top_bar_left'  => array( 'label' => 'Left text', 'default' => 'Open today · 8am–6pm &nbsp;·&nbsp; (123) 456-7890', 'type' => 'text' ),
-		'top_bar_right' => array( 'label' => 'Right text', 'default' => "Reserve online, no payment needed — we'll hold it 24 hrs", 'type' => 'text' ),
+		'top_bar_right' => array( 'label' => 'Right text', 'default' => 'hello@yourstore.com', 'type' => 'text' ),
 		'topbar_bg'     => array( 'label' => 'Background color', 'default' => '#171310', 'type' => 'color' ),
 		'topbar_text'   => array( 'label' => 'Text color', 'default' => '#efc9a8', 'type' => 'color' ),
 	);

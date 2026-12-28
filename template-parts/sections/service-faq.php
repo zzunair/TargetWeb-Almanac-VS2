@@ -6,7 +6,7 @@ if ( empty( $faqs ) ) {
 }
 ?>
 <section class="tw-section">
-	<div class="tw-container" style="max-width:820px;">
+	<div class="tw-container">
 		<h2 class="tw-heading" style="margin-bottom:26px;"><?php echo esc_html( vss_field( 'service', 'faq', 'heading' ) ); ?></h2>
 		<div class="tw-faq-list">
 			<?php foreach ( $faqs as $i => $faq ) : ?>
