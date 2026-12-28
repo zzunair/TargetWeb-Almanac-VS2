@@ -30,7 +30,7 @@ if ( is_front_page() ) {
 
 <?php
 $topbar_left  = get_theme_mod( 'vss_header_top_bar_left', 'Open today · 8am–6pm &nbsp;·&nbsp; (123) 456-7890' );
-$topbar_right = get_theme_mod( 'vss_header_top_bar_right', "Reserve online, no payment needed — we'll hold it 24 hrs" );
+$topbar_right = get_theme_mod( 'vss_header_top_bar_right', 'hello@yourstore.com' );
 $reserve_text = get_theme_mod( 'vss_header_reserve_button_text', 'Reserve In-Store' );
 $reserve_link = get_theme_mod( 'vss_header_reserve_button_link', '/shop/' );
 ?>
@@ -96,9 +96,6 @@ $reserve_link = get_theme_mod( 'vss_header_reserve_button_link', '/shop/' );
 				?>
 			</nav>
 			<div class="tw-drawer-foot tw-drawer-only">
-				<?php if ( $reserve_text ) : ?>
-					<a href="<?php echo esc_url( $reserve_link ); ?>" class="tw-btn tw-btn-primary tw-drawer-reserve"><?php echo esc_html( $reserve_text ); ?></a>
-				<?php endif; ?>
 				<?php if ( $topbar_left || $topbar_right ) : ?>
 					<div class="tw-drawer-info">
 						<?php if ( $topbar_left ) : ?>
@@ -113,9 +110,6 @@ $reserve_link = get_theme_mod( 'vss_header_reserve_button_link', '/shop/' );
 		</div>
 
 		<div class="tw-header-actions">
-			<?php if ( $reserve_text ) : ?>
-				<a href="<?php echo esc_url( $reserve_link ); ?>" class="tw-btn tw-btn-outline tw-header-reserve"><?php echo esc_html( $reserve_text ); ?></a>
-			<?php endif; ?>
 			<?php vss_cart_link(); ?>
 			<button type="button" class="tw-search-open" aria-expanded="false" aria-controls="tw-search-overlay" aria-label="<?php echo esc_attr( get_theme_mod( 'vss_header_search_placeholder', 'Search products' ) ); ?>">
 				<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg>

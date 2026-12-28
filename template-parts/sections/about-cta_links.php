@@ -5,7 +5,7 @@ if ( empty( $links ) ) {
 	return;
 }
 ?>
-<div class="tw-container" style="max-width:820px;padding-bottom:60px;">
+<div class="tw-container" style="padding-bottom:60px;">
 	<div style="display:flex;flex-wrap:wrap;gap:16px;">
 		<?php foreach ( $links as $link ) : ?>
 			<a href="<?php echo esc_url( $link['href'] ); ?>" class="tw-btn tw-btn-outline" style="background:#fff;border:1px solid var(--tw-border);"><?php echo esc_html( $link['text'] ); ?></a>

@@ -117,7 +117,7 @@
 
 		function openRequest() {
 			requestOverlay.hidden = false;
-			document.body.classList.add( 'tw-request-open' );
+			document.body.classList.add( 'tw-request-modal-open' );
 			requestOpen.setAttribute( 'aria-expanded', 'true' );
 			if ( requestClose ) {
 				requestClose.focus();
@@ -129,7 +129,7 @@
 				return;
 			}
 			requestOverlay.hidden = true;
-			document.body.classList.remove( 'tw-request-open' );
+			document.body.classList.remove( 'tw-request-modal-open' );
 			requestOpen.setAttribute( 'aria-expanded', 'false' );
 			requestOpen.focus();
 		}
